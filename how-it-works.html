@@ -148,6 +148,16 @@ with that name, so the list gives each person's identifiers. The page shows
 those papers first, under the heading "From authors Jake follows," whether
 or not their abstracts come close to Jake's work. A paper can appear there
 and also among a day's picks.</p>
+<p>OpenAlex dates a paper by its first version. So when an author posts a
+revision this week of a paper first posted months ago, OpenAlex's answer
+leaves the paper out. To catch such papers, the program also looks through
+the papers it collected that evening from arXiv, SocArXiv, and the
+journals. It puts each one with an author on Jake's list in the section,
+where the paper stays for seven days. To decide whether an author is on
+the list, the program compares the whole first name and the family name.
+So "Donald Green" on the list matches "Donald P. Green" on a paper, but
+"Don Green" does not. A person who appears under a nickname needs a line
+for each form of the name.</p>
 <p>A paper with more than four authors shows the first three, then any author
 on Jake's list, then the number of other authors. Following an author does
 not change a paper's place in the day's list.</p>
