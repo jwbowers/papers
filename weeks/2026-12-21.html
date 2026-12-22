@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Papers of 21 to 27 December 2026</title>
+<style>
+:root {
+  --bg: #fbfaf7; --ink: #1f1d1a; --muted: #6b665e; --faint: #746d62;
+  --rule: #e6e2da; --accent: #7a4b1f; --visited: #7d6d5b;
+  --track: #ebe6dc; --fill: #b07a45; --chip: #f2eee6;
+  --on: #1f1d1a; --onink: #fbfaf7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17171a; --ink: #e8e4dc; --muted: #a29d94; --faint: #98938a;
+    --rule: #2c2c31; --accent: #e0b07c; --visited: #a8998a;
+    --track: #2c2c31; --fill: #c8915a; --chip: #222226;
+    --on: #e8e4dc; --onink: #17171a;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 3.75rem; }
+/* System fonts so the page draws at once with no download; Charter and
+   Iowan ship with Apple devices and read well at small sizes. */
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.5 Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 0.75rem 16px 3rem; }
+nav, .meta, .closest, .vote, .runline, .legend, .chips, .cal, .yr, .weeks .count, footer {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+h1 { font-size: 1.5rem; line-height: 1.2; margin: 0.4rem 0 0.2rem; }
+.runline {
+  color: var(--muted); font-size: 0.8rem; line-height: 1.4;
+  margin: 0 0 0.6rem; max-width: 60rem;
+}
+/* The day is the largest thing on the list, above the papers it holds. */
+h2 {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0.6rem 0 0; padding: 0.9rem 0 0.4rem;
+  background: var(--bg); border-bottom: 2px solid var(--ink);
+  font-size: 1.3rem; font-weight: 700; line-height: 1.2;
+}
+h2 .count { font: 400 0.85rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+
+/* The row of seven days, all of them together, and the month. It stays at
+   the top of the screen while Jake scrolls a long day. */
+.strip {
+  position: sticky; top: 0; z-index: 2; margin: 0 -16px;
+  background: var(--bg); border-bottom: 1px solid var(--rule);
+}
+.strip ul {
+  display: grid; grid-template-columns: repeat(9, 1fr);
+  list-style: none; margin: 0; padding: 0;
+}
+.strip a, .strip span.off {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 52px; color: var(--ink); text-decoration: none; line-height: 1.15;
+}
+.strip .dow { font-size: 0.7rem; color: var(--muted); }
+.strip .dom { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.strip .word { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+/* A phone has no room for the counts. */
+.strip .n { display: none; }
+.strip .off .dom { color: var(--faint); font-weight: 400; }
+.strip a:hover .dom, .strip a:hover .word { text-decoration: underline; }
+.strip li:nth-child(8) { border-left: 1px solid var(--rule); }
+.strip a:focus-visible { outline-offset: -3px; }
+/* A day of an earlier week opens at the top of its page, so that the dates
+   with their year and the way back to the new papers are in view. */
+.weekpage section.day, .weekpage #all { scroll-margin-top: 1000rem; }
+/* The newest day's cell goes to the top of the main page, where the links to
+   the two other lists are. */
+section.latest { scroll-margin-top: 1000rem; }
+
+/* Links to the lists that are not a day's, and to the years of the list of
+   weeks. */
+.chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin: 0.6rem 0 0; padding: 0; list-style: none;
+}
+.chips a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
+  border-radius: 0.5rem; background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 0.85rem;
+}
+.chips .count { color: var(--muted); margin-left: 0.4em; }
+/* The earlier and the later day or week, one at each end of a line. */
+.steps { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+.steps a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 0.9rem;
+  border-radius: 0.5rem; background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 0.9rem;
+}
+.steps a:hover { text-decoration: underline; }
+.steps .next { margin-left: auto; text-align: right; }
+/* A week's or a month's title, between links to its neighbors. */
+.head { display: flex; align-items: center; gap: 0.5rem; max-width: 34rem; margin-bottom: 0.4rem; }
+.head h1 { flex: 1; margin: 0; text-align: center; font-size: 1.3rem; }
+.head a, .head .gap {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+}
+.head a {
+  border-radius: 0.5rem; background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 1.6rem; line-height: 1;
+}
+.crumbs { font-size: 0.9rem; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+
+/* The papers. */
+section { counter-reset: pick; }
+/* The program lists each day's picks closest first, so a number lets Jake
+   see how far down the ranking a paper sits. */
+article {
+  counter-increment: pick; position: relative;
+  padding: 0.65rem 0 0.6rem 2rem; border-bottom: 1px solid var(--rule);
+}
+article::before {
+  content: counter(pick); position: absolute; left: 0; top: 0.85rem;
+  font: 0.75rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; color: var(--faint);
+}
+.title {
+  display: block; color: var(--ink); text-decoration: none;
+  font-size: 1.1rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere;
+}
+/* A visited title fades, which shows Jake which papers he has opened. */
+.title:visited { color: var(--visited); }
+.title:hover, .title:focus { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 0.85rem; margin: 0.3rem 0 0; }
+.source { font-style: italic; }
+.reason { margin: 0.45rem 0 0; }
+/* The reasons are empty; an empty paragraph would only add space. */
+.reason:empty { display: none; }
+/* The first lines of the abstract sit in the summary, the part of a
+   details element that shows while it is closed, so Jake can read the
+   start of every abstract while he scrolls. A tap opens the whole text. */
+.abstract { margin: 0.4rem 0 0; }
+.abstract summary { display: block; cursor: pointer; list-style: none; }
+.abstract summary::-webkit-details-marker { display: none; }
+.abstract summary .text {
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4; overflow: hidden;
+  padding-left: 0.75rem; border-left: 2px solid var(--rule);
+  font-size: 0.92rem; line-height: 1.45; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.abstract[open] summary .text { -webkit-line-clamp: unset; display: block; }
+.abstract summary::after {
+  content: "Show all"; display: block; margin: 0.15rem 0 0 0.75rem;
+  color: var(--accent); font-size: 0.75rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.abstract[open] summary::after { content: "Show less"; }
+/* The closest line and the vote links share one line, wrapping on a
+   narrow phone, so each paper takes fewer lines. */
+.foot {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0.2rem 1rem; margin: 0.35rem 0 0;
+}
+.foot > p { margin: 0; }
+.closest {
+  display: flex; align-items: flex-start; gap: 0.5rem;
+  color: var(--muted); font-size: 0.8rem;
+}
+/* The bar restates the angle: empty at 90 degrees, the angle between
+   papers that share no word, and full at 30 degrees or less. */
+.meter {
+  flex: none; margin-top: 0.45em; width: 2.5rem; height: 0.3rem; border-radius: 1px;
+  background: var(--track); overflow: hidden;
+}
+.meter span { display: block; height: 100%; background: var(--fill); }
+.vote { display: flex; gap: 0.5rem; font-size: 0.8rem; }
+/* Vote links look quiet, 28 pixels tall, and take a tap over 44 pixels. */
+.vote a {
+  display: inline-flex; align-items: center; min-height: 1.75rem; position: relative;
+  padding: 0 0.7rem; border-radius: 1rem; background: var(--chip);
+  color: var(--muted); text-decoration: none;
+}
+.vote a::after { content: ""; position: absolute; inset: -8px -3px; }
+.vote a:hover, .vote a:focus { color: var(--accent); }
+
+/* The month pages: a calendar, the months and years, and the titles. */
+.cal { border-collapse: collapse; width: 100%; max-width: 34rem; table-layout: fixed; margin: 0.4rem 0 0; }
+.cal th { font-size: 0.75rem; font-weight: 600; color: var(--muted); padding: 0.3rem 0; }
+.cal td, .cal tbody th { padding: 0; border: 1px solid var(--rule); text-align: center; }
+.cal a, .cal .none {
+  display: flex; flex-direction: column; justify-content: center; min-height: 48px;
+  color: var(--ink); text-decoration: none; font-size: 1rem; line-height: 1.15;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cal .none { color: var(--faint); font-weight: 400; }
+.cal a:hover { background: var(--chip); text-decoration: underline; }
+.cal .k { font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+.cal tbody th a { font-size: 0.75rem; color: var(--accent); background: var(--chip); }
+.yr {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 34rem;
+  margin: 0.6rem 0 0; padding: 0; list-style: none;
+}
+.yr a, .yr span {
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 0.4rem; font-size: 0.85rem; color: var(--ink);
+  text-decoration: none; background: var(--chip);
+}
+.yr span { color: var(--faint); background: none; }
+.yr a[aria-current] { background: var(--on); color: var(--onink); }
+.tl { list-style: none; counter-reset: t; padding: 0; margin: 0; }
+.tl li {
+  counter-increment: t; position: relative;
+  padding: 0.55rem 0 0.5rem 2rem; border-bottom: 1px solid var(--rule);
+}
+.tl li::before {
+  content: counter(t); position: absolute; left: 0; top: 0.8rem;
+  font: 0.75rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--faint);
+}
+.tl .title { font-size: 1rem; }
+.tl .meta { margin: 0.1rem 0 0; font-size: 0.8rem; }
+.months h2 { position: sticky; top: 0; z-index: 1; }
+.months h2 a { color: inherit; text-decoration: none; }
+.months h2 a:hover { text-decoration: underline; }
+
+/* The list of weeks. */
+.weeks { list-style: none; padding: 0; margin: 0; }
+.weeks li { display: flex; align-items: center; gap: 0.4rem; border-bottom: 1px solid var(--rule); }
+.weeks a {
+  display: flex; align-items: center; min-height: 44px;
+  color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.weeks a:hover, .weeks a:focus { text-decoration: underline; }
+.weeks .count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.wk > div:first-child h2 { margin-top: 0; }
+.wk h2 { font-size: 1.05rem; border-bottom-width: 1px; }
+
+.legend { color: var(--muted); font-size: 0.85rem; margin: 2rem 0 0; max-width: 40rem; }
+footer { color: var(--muted); font-size: 0.8rem; margin-top: 1rem; }
+footer a, .crumbs a { display: inline-block; padding: 0.7rem 0.9rem 0.7rem 0; color: var(--accent); }
+
+/* On a desktop a single 40rem column left most of the screen empty, so each
+   paper becomes two columns: the paper on the left and its abstract on the
+   right. The list stays one column of papers in rank order. The abstract
+   column is capped at about 75 characters a line, and the page width is
+   the sum of the columns so no strip is left over at the right. Below
+   62rem the abstract would fall under about 60 characters a line. */
+@media (min-width: 62rem) {
+  html { scroll-padding-top: 4.5rem; }
+  main { max-width: 68.5rem; padding-left: 24px; padding-right: 24px; }
+  footer { max-width: 40rem; }
+  .strip { margin: 0; }
+  .strip a, .strip span.off { min-height: 60px; }
+  .strip .n { display: block; font-size: 0.75rem; color: var(--muted); }
+  .strip .dow { font-size: 0.8rem; }
+  /* The second row takes any height the abstract adds, so the closest
+     line and the votes stay right under the reason. */
+  article {
+    display: grid; grid-template-columns: 27rem minmax(0, 34rem);
+    grid-template-rows: auto 1fr; column-gap: 2.5rem;
+  }
+  .lead { grid-column: 1; grid-row: 1; }
+  .foot { grid-column: 1; grid-row: 2; align-self: start; }
+  .abstract { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  .tl { columns: 2; column-gap: 2.5rem; }
+  .tl li { break-inside: avoid; }
+  .months-top { display: grid; grid-template-columns: 34rem 1fr; column-gap: 2.5rem; align-items: start; }
+  .wk { columns: 2; column-gap: 2.5rem; }
+  .wk div { break-inside: avoid; }
+}
+@media print { nav { display: none; } }
+
+@media screen {
+@supports selector(:has(a)) {
+main:has(section.day:target) section.day:not(:target) { display: none; }
+main:not(:has(section.day:target)) section.day .steps { display: none; }
+main:not(:has(section.day:target)) .strip a[href="#all"] { background: var(--on); }
+main:not(:has(section.day:target)) .strip a[href="#all"] .dow, main:not(:has(section.day:target)) .strip a[href="#all"] .dom, main:not(:has(section.day:target)) .strip a[href="#all"] .word, main:not(:has(section.day:target)) .strip a[href="#all"] .n { color: var(--onink); }
+main:has(#d-2026-12-21:target) .strip a[href="#d-2026-12-21"] { background: var(--on); }
+main:has(#d-2026-12-21:target) .strip a[href="#d-2026-12-21"] .dow, main:has(#d-2026-12-21:target) .strip a[href="#d-2026-12-21"] .dom, main:has(#d-2026-12-21:target) .strip a[href="#d-2026-12-21"] .word, main:has(#d-2026-12-21:target) .strip a[href="#d-2026-12-21"] .n { color: var(--onink); }
+} }
+</style>
+</head>
+<body class="weekpage">
+<main>
+<nav class="crumbs" aria-label="Site"><a href="../">New papers</a><a href="./">All weeks</a></nav>
+<div class="head"><a href="2026-12-14.html" aria-label="Earlier: 14 to 20 December 2026" title="14 to 20 December 2026">&lsaquo;</a><h1>21 to 27 December 2026</h1><span class="gap"></span></div>
+<nav class="strip" aria-label="Days" data-default="#all"><ul><li><a href="#d-2026-12-21" aria-label="Mon 21 Dec, 20 papers"><span class="dow">Mon</span><span class="dom">21</span><span class="n">20 papers</span></a></li><li><span class="off"><span class="dow">Tue</span><span class="dom">22</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Wed</span><span class="dom">23</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Thu</span><span class="dom">24</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Fri</span><span class="dom">25</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Sat</span><span class="dom">26</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Sun</span><span class="dom">27</span><span class="n">none</span></span></li><li><a href="#all" aria-label="Whole week: every day on one page"><span class="dow">Whole</span><span class="word">week</span></a></li><li><a href="../months/2026-12.html" aria-label="Month Dec: calendar and earlier papers"><span class="dow">Month</span><span class="word">Dec</span></a></li></ul></nav>
+<div id="all">
+<section class="day" id="d-2026-12-21">
+<h2>Monday 21 December<span class="count">20 papers</span></h2>
+<article data-paper-id="arXiv:2506.01191v2">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2506.01191v2">Uncovering Bias Mechanisms in Observational Studies</a>
+<p class="meta">Ilker Demirel, Zeshan Hussain, Piersilvio De Bartolomeis, David Sontag &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, stat.ML</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Observational studies are a key resource for causal inference but are often affected by systematic biases. Prior work has focused mainly on detecting these biases, via sensitivity analyses and comparisons with randomized controlled trials, or mitigating them through debiasing techniques. However, there remains a lack of methodology for uncovering the underlying mechanisms driving these biases, e.g., whether due to hidden confounding or selection of participants. In this work, we show that the relationship between bias magnitude and the predictive performance of nuisance function estimators (in the observational study) can help distinguish among common sources of causal bias. We validate our methodology through extensive synthetic experiments and a real-world case study, demonstrating its effectiveness in revealing the mechanisms behind observed biases. Our framework offers a new lens for understanding and characterizing bias in observational studies, with practical implications for improving causal inference.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:72%"></span></span><span>Closest to: Your interests: I look for papers on sensitivity analysis: how ... (47 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2506.01191v2">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2506.01191v2">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.31006v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.31006v1">When Should We Cluster Standard Errors in Repeated-Measures Survey Experiments? Finite-Population Inference and Moderator-Free Treatment-Effect Heterogeneity</a>
+<p class="meta">Thomas S. Robinson &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, econ.EM</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Researchers running repeated-measures survey experiments---conjoints, repeated vignettes, and multi-round factorials---routinely cluster standard errors by respondent. From a design-based perspective, however, whether to cluster depends on the target estimand rather than respondents&#x27; baseline idiosyncrasies. Under independent round randomization and no carryover, baseline within-individual correlations cancel using unclustered robust standard errors. Clustering therefore captures sampling uncertainty when generalizing to a broader population (PATE) but is unnecessary for the experimental sample (SATE). I introduce small-round variance estimators interpolating between sample and population targets, including a sharpened estimator improving on Neyman&#x27;s finite-population bound. Because the clustered-minus-robust gap isolates cross-round covariance in individual treatment effects, rescaling that same gap also yields a fast, covariate-free heterogeneity test and estimator. Across simulations and 33 published political science experiments (61,475 respondents, 419 contrasts), shifting between population and sample targets flips only 2.9% of significance calls (0/80 at documented elite sampling shares). Yet 40.3% of contrasts across 26/33 studies exhibit detectable heterogeneity (typical spread 0.34 outcome SDs), of which linear covariate interactions explain a median of just 4.9% in-sample.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:68%"></span></span><span>Closest to: Covariate Balance in Simple, Stratified and Clustered Comparative Studies (49 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.31006v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.31006v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.31299v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.31299v1">Sensitivity Analysis for Treatment Effect Varieties with Application to Difference-in-Differences</a>
+<p class="meta">Philipp Bach, Victor Chernozhukov, Sven Klaassen, and 3 others &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; econ.EM</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Unobserved confounding threatens the credibility of causal results from observational studies. Sensitivity analysis quantifies the possible bias under explicit restrictions on the strength of the confounding. In this paper, we address two challenges that existing approaches face in complex causal settings. First, the definition and interpretation of the sensitivity parameters depend on the causal model and on the target parameter, such as the average treatment effect (ATE), the ATE on the treated (ATT) or the ATE on the untreated (ATU). Sensitivity conclusions are therefore hard to compare across targets. Second, commonly targeted causal parameters are aggregates, that is, weighted averages of effects for subgroups or periods. For aggregates across cohorts and periods, a formal derivation of the omitted variable bias and inference for the resulting bounds are missing. As a leading example, we consider event-study estimands in staggered-adoption difference-in-differences (DiD) designs and provide sensitivity bounds for violations of the parallel-trends assumption. Building on \citet{BiasBounds}, we introduce a quasi-Gaussian calibration that summarizes selection on unobservables by a single parameter with the same interpretation for what we call treatment effect varieties, such as the ATE, the ATT and the ATU. We propose a stacking construction that yields bias bounds and inference for weighted averages of the effects of single cohorts and periods. We derive Neyman-orthogonal scores for debiased machine learning, report simulation evidence and apply the method to the effect of hospitalizations on out-of-pocket medical spending.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:68%"></span></span><span>Closest to: Your interests: I look for papers on sensitivity analysis: how ... (49 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.31299v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.31299v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2609.07435v3">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2609.07435v3">Quasi-randomization inference for multivariate Mann-Whitney effects: potential finite-sample validity and random missingness</a>
+<p class="meta">Dennis Dobler, J\&quot;org-Tobias Kuhn, Lubna Amro, Paavo Sattler &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, math.ST, stat.TH</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Marginal Mann-Whitney effects are widely used across various fields of research, and extensions of this estimand have been developed in many directions in statistical methodology. In this paper, we develop quasi-randomization-based inference for repeated measurements and factorial designs subject to randomly missing data. In contrast to approaches based on deterministic missing indicators, the proposed methods account for the stochastic nature of missing values under realistic mechanisms. Thus, the involved covariance matrix incorporates the true variability of missing data. The combination with a quasi-randomization procedure using random permutations within each data point yields asymptotically exact tests and a generally improved type-I error control. Additionally, the tests control the type-I error for finite sample sizes in the special case of exchangeable sampling distributions. For factorial designs, we further develop reduced quasi-randomization procedures for testing main and interaction effects. These procedures require only corresponding weaker interchangeability conditions for finite-sample validity. Simulations across a wide range of settings demonstrate the benefits of the proposed methods in small samples, across different missingness mechanisms. A real data analysis about school children learning math illustrates several practical aspects of the tests.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:67%"></span></span><span>Closest to: Randomization Tests for Distributions of Individual Treatment Effects via Combined Rank Statistics (50 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2609.07435v3">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2609.07435v3">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2611.01949v2">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2611.01949v2">The precision of fractional factorial designs under randomization</a>
+<p class="meta">Xinyuan Chen &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, stat.AP</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">A regular fraction of a two-level factorial design runs fewer treatment combinations (cells), with more units in each cell. With the number of units fixed, extra units per cell alone do not reduce the variance of the estimated factorial effect. Averaged over the fractions of one defining contrast subgroup, a fraction&#x27;s variance is no larger than the full design&#x27;s variance, and it is smaller when at least one aliased effect varies across units. The usual variance estimator misses this gain. Assuming zero aliased effects, we propose a full-design estimator with inverse-variance weights on the fractions&#x27; contrasts. Its estimated variance never exceeds that of the saturated estimator. The full design allows a test of whether the aliased effects are zero, but the interval of the estimator chosen by this test can under-cover. The estimator and the test extend to unequal allocations, and the large-sample results also extend to covariate adjustment.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:67%"></span></span><span>Closest to: A Reasoned Basis for Inference: Randomization and Design Justifying Estimation and Testing (50 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2611.01949v2">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2611.01949v2">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2606.26818v2">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2606.26818v2">Optimizing Experimental Design for Causal Effect Estimation with Partial Measurements</a>
+<p class="meta">Leopold Mareis &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, math.ST, stat.TH</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Instrumental variable regression quantifies causal effects between a possibly confounded treatment variable $ X_2 $ and a response variable $ X_3 $ by leveraging an instrument $ X_1 $. Our work considers the setting where some prior information of the joint distribution of $ X_{123} $ is given, potentially through an initial dataset. However, further samples must be gathered to improve the accuracy of the estimation. We show that under specific parameter configurations in a Gaussian graphical model, taking partial samples from, e.g., $ X_{12} $ can reduce the asymptotic variance of a consistent estimator. This idea is developed by adding a budget constraint over the cost per (partial) sample. The optimization problem is analytically solvable over the real numbers and gives the optimal number of requested partial and complete samples. We provide significance level, power, and sample-size calculations for detecting a non-zero causal effect under optimal budget allocation. Our method can reduce the necessary budget and the number of complete samples. Finally, we showcase the applicability of adaptive causal effect estimation for automotive analytics, where partial samples reduce the variance.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:67%"></span></span><span>Closest to: A paper you voted up: Robust Signal Maximization in Spillover Experiments (50 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2606.26818v2">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2606.26818v2">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.30833v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.30833v1">From Correlation to Causation in Educational Data Analysis: What Each Step Can and Cannot Tell Us</a>
+<p class="meta">Chenxi Dong &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; cs.LG, cs.CY</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Schools and universities hold large amounts of observational data, including student records, surveys, and learning-platform logs. Analysts often use one table to answer two different questions: which features predict an outcome, and how the outcome would change if a feature were altered. We organize the analysis into three steps, each answering its own question. Step 1 measures marginal association via Pearson correlation or, equivalently, univariate regression. Step 2 adjusts for observed covariates, first linearly via Frisch-Waugh-Lovell (FWL) partialling-out and then flexibly via double/debiased machine learning (DML) on held-out folds. Step 3 specifies the causal graph and identification assumptions needed to read an adjusted slope as an interventional effect. In a simulated cohort with a known structural effect (theta_0 = 2.00 exam points per weekly study hour), we derive each target in closed form: marginal regression targets 5.00, linear adjustment 3.44, and DML 2.00. Across 100 Monte Carlo cohorts, 92% of DML confidence intervals cover the truth, compared with 0% for both linear estimators, though an unbiased average slope can still hide diminishing returns. A second simulation constructs three temporally valid data-generating processes (prior motivation confounding, later motivation mediation, and unmeasured prior preparation) that yield the same joint distribution P(W, X, Y) but imply causal effects of +2.00, +5.00, and 0.00. Written as a tutorial for educational researchers, the paper concludes with a reporting checklist that keeps the three questions separate in empirical work.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:65%"></span></span><span>Closest to: How to Increase the Precision of Causal Inferences in Experiments Using Machine Learning (but without Data Snooping) (51 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.30833v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.30833v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.30056v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.30056v1">Agent-Agnostic Inference</a>
+<p class="meta">Luyuan Wang, Zhiqi Huang, Zijian Guo, Siyu Heng &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, stat.ML</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">AI agents, particularly those powered by large language models (LLMs), are increasingly used to analyze data in scientific research. Delegating scientific investigations to AI agents introduces two fundamental challenges: systematic bias in how agents conduct and report analyses, and the difficulty of quantifying uncertainty arising from both data variation and variation in agents&#x27; analytical decisions. We introduce agent-agnostic inference, a framework for obtaining statistical guarantees that hold uniformly over agents and prespecified prompts. For randomized experiments, we develop an agentic randomization test that repeats the entire agentic investigation under treatment assignments independently drawn from the experimental design and ranks the resulting reports using a prespecified scoring rule. We establish finite-sample Type I error control for the researcher&#x27;s target null, even if the agent pursues a different hypothesis in every run, never tests the target null, conducts invalid statistical analyses, or hallucinates its findings. The underlying exchangeability principle extends naturally to a broad range of statistical problems, including conditional independence and goodness-of-fit testing. To reduce computational costs, we further develop a sequential procedure with nonasymptotic error bounds and establish its first-order asymptotic optimality in terms of the expected number of agent runs under prespecified error constraints. In a null experiment using data from a randomized clinical trial involving 6,030 patients, 10.6% of agent-reported p-values fell below 0.05, more than twice the nominal rejection rate. Even in the presence of such miscalibration, our agentic randomization test guarantees finite-sample Type I error control for every fixed finite population satisfying the target null.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:63%"></span></span><span>Closest to: Your interests: I want to read new work on randomization-based ... (52 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.30056v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.30056v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.12478v2">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.12478v2">Doubly robust inference for the quantile treatment effect under unmeasured confounding</a>
+<p class="meta">Xiangnan Feng, Zhongyi Zhu, Xinyuan Chen &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">We study estimation and inference for the quantile treatment effect under unmeasured confounding. The identification is through a conditional moment restriction, which covers the nonparametric instrumental variable and proximal causal inference settings. The primary nuisance solves an ill-posed inverse problem indexed by the outcome threshold and need not be unique. Without completeness, a source condition point identifies the counterfactual distribution function through a minimum-norm dual nuisance. Our proposed doubly robust estimator solves a Neyman orthogonal estimating equation in which the primary nuisance is fitted at a preliminary quantile estimate obtained by three-way cross-fitting. The bias of the estimating equation is bilinear in the two nuisance errors at any such evaluation point. The estimator is therefore consistent if the limiting dual nuisance solves the adjoint equation. If the primary nuisance is correct, a misspecified dual nuisance only introduces bias at second order. Intervals and uniform bands are obtained through inverting the estimating equation and need no estimate of the counterfactual density. We establish $\sqrt n$ weak convergence of the quantile process and asymptotically exact coverage of the intervals and bands for each counterfactual quantile.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:62%"></span></span><span>Closest to: Causality \&amp; Design-Based Inference (53 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.12478v2">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.12478v2">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.29917v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.29917v1">How to Fit Predictive Models for Design-Based Inference under Complex Sampling</a>
+<p class="meta">Alessandro Sinai, Lihua Lei, Xiaoman Luo, Wenjing Zheng &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, math.ST, stat.TH</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">In many applications, researchers are interested in estimating statistical quantities that describe the finite population under study. However, the outcomes needed to estimate them, which may include survey responses or expert labels, can be costly or time-consuming to measure. These outcomes may then be observed only for a relatively small sample, which makes it challenging for researchers to obtain accurate statistical estimates. Nonetheless, it is often the case that auxiliary information (e.g., administrative records in traditional surveys or labels generated by large language models in content moderation audits for online platforms) is available for the entire finite population. We study how to combine the outcomes measured on a sample drawn under a known sampling design with a working model in order to obtain more precise estimates of the parameters of interest. To this end, we develop a purely design-based asymptotic theory of a generalized difference-type estimator for $M$-estimands under the broad class of strongly Rayleigh sampling designs. Finally, we propose a statistically efficient way to fit the working model by minimizing a design-optimal empirical risk that targets the asymptotic variance of the estimator. The precision gains resulting from this fitting criterion, which are especially noticeable under misspecification of the working model, are illustrated with both simulated and real-world data.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:62%"></span></span><span>Closest to: A Reasoned Basis for Inference: Randomization and Design Justifying Estimation and Testing (53 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.29917v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.29917v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.29981v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.29981v1">Designing Experimental Selection Correction with Multiple Secondary Outcomes</a>
+<p class="meta">Chen Chen, Zihan Wang, Xinghao Qiao, Dong Li &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, econ.EM</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Researchers increasingly have access to observational data containing primary and multiple secondary outcomes, together with randomized experiments in which only secondary outcomes are measured. Experimental selection correction (ESC) leverages experimental evidence to correct selection bias in observational estimation of the primary average treatment effect (ATE). Existing ESC methods, however, typically treat the set of measured secondary outcomes and the treatment-assignment rule as fixed, resulting in potential efficiency loss. We address this limitation by developing a novel experimental design framework that jointly optimizes secondary-outcome selection and treatment assignment under resource constraints, accounting for the tradeoff between the informativeness and measurement costs of secondary outcomes. We characterize the oracle design that minimizes the semiparametric efficiency bound for estimation of the ATE. To learn the design, we propose EfficientESC, a two-stage procedure that uses observational data and a randomized pilot to determine the design for the main experiment. We further extend the procedure to reuse the pilot sample in the final ATE estimation to improve its finite-sample efficiency. We show that the learned design converges to the oracle design, and the proposed ATE estimators are asymptotically normal and attain the minimized semiparametric efficiency bound. Extensive simulations demonstrate the efficiency gains over competing methods in finite samples.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:61%"></span></span><span>Closest to: A paper you voted up: Covariate Adjustment for Randomized Experiments: A Unified Framework for Decision and Practice (53 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.29981v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.29981v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.31174v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.31174v1">H-likelihood Inference For the Latent Space Model</a>
+<p class="meta">Lucas Prates, Catherine Matias, Florencia Leonardi &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, math.ST, stat.CO, stat.TH</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">We study h-likelihood inference to jointly estimate parameters and latent variables for a class of generalizations of the latent space model when observing a random graph with covariates. The class accounts for different similarity functions in the latent space and distributions for the response. We discuss asymptotic results for the maximum h-likelihood estimators, establishing they hold for an analog of the random intercept model for graphs, and exploring their adequacy through simulation studies for other models from the class. We construct asymptotic confidence intervals and further show they can be efficiently computed when using the Euclidean norm as similarity measure in the latent space. Moreover, we propose a modification of the model that generates sparse graphs while preserving the log-odds ratio interpretation. An R package is available and comparisons are made with Latentnet on synthetic datasets. We apply our method to analyze real networks of different types and structures: a binary citation network and a tree species interaction network with discrete weighted edges.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:61%"></span></span><span>Closest to: EDA for HLM: Visualization when probabilistic inference fails (53 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.31174v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.31174v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="10.1080/00031305.2026.2782797">
+<div class="lead">
+<a class="title" href="https://doi.org/10.1080/00031305.2026.2782797">Sensitivity Analysis for False Discovery Rate Estimation with Published p-Values</a>
+<p class="meta">Tianyu Cao, Sangyoon Yi, Joshua Habiger &middot; <span class="source">The American Statistician</span> &middot; published 21 December 2026</p>
+<p class="reason"></p>
+</div>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:61%"></span></span><span>Closest to: Detecting Where Effects Occur by Testing Hypotheses in Order (54 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+10.1080%2F00031305.2026.2782797">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+10.1080%2F00031305.2026.2782797">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.30289v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.30289v1">Assumption-lean omnibus tests for marginal and conditional treatment effects with survival outcomes</a>
+<p class="meta">Torben Martinussen, Pawel Morzywolek, Stijn Vansteelandt &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Testing for treatment effects with right-censored survival outcomes is commonly based on the log-rank test or Cox regression. These procedures are most effective under proportional hazards but may lose substantial power otherwise. Existing alternatives, such as weighted or combination log-rank tests, are generally designed for particular classes of departures from proportional hazards. We propose assumption-lean omnibus tests for detecting arbitrary treatment effects on survival outcomes without imposing parametric restrictions on the form of the treatment effect. The proposed tests target the null hypothesis that either the marginal or conditional counterfactual survival probabilities, given baseline covariates, are identical (almost surely) over the study period. We integrate squared treatment contrasts over time to prevent cancellation. The tests are constructed by inserting cross-fitted one-step estimators of the relevant treatment-effect contrasts into this integrated quadratic criterion, thereby naturally accommodating flexible machine-learning estimators of the nuisance functions. Under either null hypothesis, the relevant treatment-effect contrast vanishes, resulting in degenerate first-order asymptotics for the corresponding quadratic statistic. This can be accommodated for the marginal hypothesis, which admits a direct test, but requires regularization for the conditional hypothesis, which we achieve through a reproducing kernel Hilbert space embedding. We exploit its second-order structure to identify the relevant degenerate kernel and characterize the limiting null distribution at the $n$-rate. This leads to practically implementable multiplier procedures for obtaining critical values. Simulations show that the resulting procedures maintain the nominal type I error and have competitive or superior power across a wide range of alternatives.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:61%"></span></span><span>Closest to: Randomization Tests for Distributions of Individual Treatment Effects via Combined Rank Statistics (54 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.30289v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.30289v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.30956v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.30956v1">Inference beyond Model Classes: Actuarial Workflows under the EU AI Act</a>
+<p class="meta">Simon Hatzesberger, Maximilian Poretschkin, Anja B. Schmiedt &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; q-fin.RM, stat.AP</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">The EU AI Act&#x27;s definition of an artificial intelligence (AI) system raises questions across sectors about the regulatory treatment of established statistical methods. Actuarial modelling provides a particularly instructive setting in which to examine these questions, given recent proposals to clarify the regulatory status of generalised linear models (GLMs) and generalised additive models in insurance. Building on a staged framework of inferential capabilities, we examine actuarial workflows that share a GLM as their final estimator but differ in how input transformations, model structures, and representations are obtained. Illustrations from motor and health insurance show that the same model class can result from workflows with different inference levels. Across these workflows, data serve different functions, ranging from parameter estimation to selection and structural or representational construction; neither the final estimator nor predictive performance alone reveals these differences. While the framework does not determine whether a system is legally classified as AI or high-risk AI, our findings suggest that workflow-based criteria could complement model-class distinctions in regulatory clarification.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:59%"></span></span><span>Closest to: Your interests: I&#x27;m interested in the use of AI for ... (54 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.30956v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.30956v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="10.1111/jocn.70728">
+<div class="lead">
+<a class="title" href="https://doi.org/10.1111/jocn.70728">Temporal Misalignment Between Study Baseline and Pre‐Exposure Baseline: A Causal Inference Dilemma in Preventive Home Visit Research</a>
+<p class="meta">Zhihui Qi, Junjie Wang &middot; <span class="source">Journal of Clinical Nursing</span> &middot; published 19 December 2026</p>
+<p class="reason"></p>
+</div>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:58%"></span></span><span>Closest to: How to Increase the Precision of Causal Inferences in Experiments Using Machine Learning (but without Data Snooping) (55 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+10.1111%2Fjocn.70728">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+10.1111%2Fjocn.70728">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2612.30930v1">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2612.30930v1">Which is better? An analytical comparison of Ridge and Lasso Regularization for simple model systems with Gaussian noise</a>
+<p class="meta">Mirko Fischer, Andreas Heuer &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, stat.CO</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">In this paper, we present an analytical comparison of Ridge and Lasso regularization for simple linear regression models with one or two parameters. Explicit expressions for the expected mean squared test error (MSE) are derived and analyzed. Random effects arising from observation noise and the selection of training data are accounted for, enabling a systematic comparison of the two regularization methods. A systematic expansion in fluctuations of the training features allows us to investigate models with very small training sets. The framework enables the determination of optimal regularization parameters that minimize the expected test error and maximize the improvement compared to unregularized linear regression. The analytical predictions show good agreement with numerical simulations performed using scikit-learn. We find that Ridge regularization generally outperforms Lasso in the single-parameter setting. In contrast, already in the two-parameter case, the situation becomes more intricate: the relative performance of Ridge and Lasso depends strongly on the magnitudes of the true parameters relative to their noise-induced uncertainties. Specifically, Lasso is particularly advantageous when one parameter is small on this scale while the other is large. Ridge is generally preferable when both parameters are small or both are large. Finally, we show that the theoretical framework can be generalized to models with more fitting parameters within the quadratic-fluctuation approximation.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:57%"></span></span><span>Closest to: Regression without Regrets: A Modular Approach to Linear Models in (Quasi-)Experiments (56 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2612.30930v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2612.30930v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2606.22035v2">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2606.22035v2">Inference methods for unit-specific coefficients in panel data models with latent group structure</a>
+<p class="meta">Mikihito Nishi, Ryo Okui &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; econ.EM, stat.ME</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">This paper introduces statistical inference procedures for unit-specific coefficients in panel data models, where the coefficients exhibit a latent group structure. The methods gain efficiency by pooling units within groups while accounting for uncertainty in group assignments. We combine $t$- and Wald tests with confidence sets for group membership in two ways: the first takes the minimum of the test statistics over the confidence set, and the second corrects for bias caused by possible misassignment. The former can produce shorter but possibly disconnected sets, while the latter guarantees connected, interpretable intervals at some cost in length. Using a novel asymptotic framework, we show that the length of the minimum-type interval relative to that of the unit-by-unit interval converges to zero, and we derive a data-driven rule for splitting the error probability between the two steps of the construction. We also develop standard errors that are adjusted for possible group misassignment and valid even with short time periods, which may be of independent interest. Monte Carlo simulations show that ignoring membership uncertainty leads to severe undercoverage, whereas our methods attain coverage close to the nominal level, particularly as $N$ grows. The minimum-type intervals are also narrower than unit-by-unit ones for units with moderate to large error variances. We illustrate the methods with an empirical example that estimates the effect of the minimum wage in each U.S. state.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:57%"></span></span><span>Closest to: A paper you voted up: Fit CATE Once: Model-Assisted Randomization Tests Without Sample Splitting (56 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2606.22035v2">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2606.22035v2">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="10.1080/00031305.2026.2782796">
+<div class="lead">
+<a class="title" href="https://doi.org/10.1080/00031305.2026.2782796">SCORE with Data: Open Access Educational Materials for Teaching Statistics with Sports</a>
+<p class="meta">Ivan Ramler, Ronald Yurko, Rachel Gidaro, and 2 others &middot; <span class="source">The American Statistician</span> &middot; published 21 December 2026</p>
+<p class="reason"></p>
+</div>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:56%"></span></span><span>Closest to: Your interests: I&#x27;m interested in the use of AI for ... (56 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+10.1080%2F00031305.2026.2782796">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+10.1080%2F00031305.2026.2782796">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="arXiv:2606.23972v2">
+<div class="lead">
+<a class="title" href="https://arxiv.org/abs/2606.23972v2">Estimation, inference and diagnostic for unit-Lindley additive partially linear models</a>
+<p class="meta">Hatice T. K. Akdur, Danilo V. Silva, Gilberto A. Paula &middot; <span class="source">arxiv</span> &middot; posted 21 December 2026 &middot; stat.ME, stat.CO</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">This paper introduces a novel regression framework for modeling response variables restricted to the unit interval by proposing unit-Lindley additive partially linear models (UL-APLMs). This model class combines parsimony and interpretability of one-parameter unit-Lindley distribution with the flexibility of additive partial linear structures, enabling the coexistence of linear and smooth covariate effects. Additive terms are modeled using B-spline basis under a penalized likelihood framework to ensure smoothness. Estimation is carried out by maximizing the penalized log-likelihood function by using the classical backfitting (Gauss-Seidel) algorithm, and Newton-Raphson and the Fisher scoring methods leading to a direct maximization. The effective degrees of freedom for the parameter estimates are derived and local and global methods for estimating the smoothing parameters are extended to the UL-APLM class. The goodness-of-fit of the models is assessed through residual analysis, whereas the robustness of the parameter estimates and the detection of influential data points are evaluated using the local influence approach, which incorporates curvature diagnostics under case-weight and response perturbation schemes. The sensitivity and penalized observed information matrices are derived explicitly for the proposed model. Simulation studies demonstrate the accuracy of the estimation procedure under various scenarios. A real data set illustrates the applicability of the model, highlighting the diagnostic importance.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:55%"></span></span><span>Closest to: Regression without Regrets: A Modular Approach to Linear Models in (Quasi-)Experiments (57 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+arXiv%3A2606.23972v2">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+arXiv%3A2606.23972v2">fewer like this</a></p>
+</div>
+</article>
+<nav class="steps" aria-label="Days"><a class="prev" href="2026-12-14.html#d-2026-12-20">&lsaquo;&nbsp;Sun 20 Dec</a></nav>
+</section>
+</div>
+<nav class="steps" aria-label="Weeks"><a class="prev" href="2026-12-14.html">&lsaquo;&nbsp;14 to 20 Dec</a></nav>
+<footer><a href="../how-it-works.html">How this page works</a> <a href="../weeks/">Earlier weeks</a> <a href="../months/">All months</a></footer>
+</main>
+<script>
+(function () {
+  var links = document.querySelectorAll('.strip a[href^="#"]');
+  var start = document.querySelector('.strip').dataset.default;
+  function mark() {
+    var h = location.hash, hit = false;
+    links.forEach(function (a) { if (a.getAttribute('href') === h) { hit = true; } });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === (hit ? h : start)) { a.setAttribute('aria-current', 'true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  addEventListener('hashchange', mark); mark();
+})();
+</script>
+</body>
+</html>
