@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Papers of 28 December 2026 to 3 January 2027</title>
+<style>
+:root {
+  --bg: #fbfaf7; --ink: #1f1d1a; --muted: #6b665e; --faint: #746d62;
+  --rule: #e6e2da; --accent: #7a4b1f; --visited: #7d6d5b;
+  --track: #ebe6dc; --fill: #b07a45; --chip: #f2eee6;
+  --on: #1f1d1a; --onink: #fbfaf7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17171a; --ink: #e8e4dc; --muted: #a29d94; --faint: #98938a;
+    --rule: #2c2c31; --accent: #e0b07c; --visited: #a8998a;
+    --track: #2c2c31; --fill: #c8915a; --chip: #222226;
+    --on: #e8e4dc; --onink: #17171a;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 3.75rem; }
+/* System fonts so the page draws at once with no download; Charter and
+   Iowan ship with Apple devices and read well at small sizes. */
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.5 Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 0.75rem 16px 3rem; }
+nav, .meta, .closest, .vote, .runline, .legend, .chips, .cal, .yr, .weeks .count, footer {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+h1 { font-size: 1.5rem; line-height: 1.2; margin: 0.4rem 0 0.2rem; }
+.runline {
+  color: var(--muted); font-size: 0.8rem; line-height: 1.4;
+  margin: 0 0 0.6rem; max-width: 60rem;
+}
+/* The day is the largest thing on the list, above the papers it holds. */
+h2 {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0.6rem 0 0; padding: 0.9rem 0 0.4rem;
+  background: var(--bg); border-bottom: 2px solid var(--ink);
+  font-size: 1.3rem; font-weight: 700; line-height: 1.2;
+}
+h2 .count { font: 400 0.85rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+
+/* The row of seven days, all of them together, and the month. It stays at
+   the top of the screen while Jake scrolls a long day. */
+.strip {
+  position: sticky; top: 0; z-index: 2; margin: 0 -16px;
+  background: var(--bg); border-bottom: 1px solid var(--rule);
+}
+.strip ul {
+  display: grid; grid-template-columns: repeat(9, 1fr);
+  list-style: none; margin: 0; padding: 0;
+}
+.strip a, .strip span.off {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 52px; color: var(--ink); text-decoration: none; line-height: 1.15;
+}
+.strip .dow { font-size: 0.7rem; color: var(--muted); }
+.strip .dom { font-size: 1.05rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.strip .word { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
+/* A phone has no room for the counts. */
+.strip .n { display: none; }
+.strip .off .dom { color: var(--faint); font-weight: 400; }
+.strip a:hover .dom, .strip a:hover .word { text-decoration: underline; }
+.strip li:nth-child(8) { border-left: 1px solid var(--rule); }
+.strip a:focus-visible { outline-offset: -3px; }
+/* A day of an earlier week opens at the top of its page, so that the dates
+   with their year and the way back to the new papers are in view. */
+.weekpage section.day, .weekpage #all { scroll-margin-top: 1000rem; }
+/* The newest day's cell goes to the top of the main page, where the links to
+   the two other lists are. */
+section.latest { scroll-margin-top: 1000rem; }
+
+/* Links to the lists that are not a day's, and to the years of the list of
+   weeks. */
+.chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin: 0.6rem 0 0; padding: 0; list-style: none;
+}
+.chips a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
+  border-radius: 0.5rem; background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 0.85rem;
+}
+.chips .count { color: var(--muted); margin-left: 0.4em; }
+/* The earlier and the later day or week, one at each end of a line. */
+.steps { display: flex; justify-content: space-between; gap: 0.5rem; margin: 0.6rem 0; }
+.steps a {
+  display: flex; align-items: center; min-height: 48px; padding: 0 0.9rem;
+  border-radius: 0.5rem; background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 0.9rem;
+}
+.steps a:hover { text-decoration: underline; }
+.steps .next { margin-left: auto; text-align: right; }
+/* A week's or a month's title, between links to its neighbors. */
+.head { display: flex; align-items: center; gap: 0.5rem; max-width: 34rem; margin-bottom: 0.4rem; }
+.head h1 { flex: 1; margin: 0; text-align: center; font-size: 1.3rem; }
+.head a, .head .gap {
+  flex: none; display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+}
+.head a {
+  border-radius: 0.5rem; background: var(--chip); color: var(--ink);
+  text-decoration: none; font-size: 1.6rem; line-height: 1;
+}
+.crumbs { font-size: 0.9rem; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+
+/* The papers. */
+section { counter-reset: pick; }
+/* The program lists each day's picks closest first, so a number lets Jake
+   see how far down the ranking a paper sits. */
+article {
+  counter-increment: pick; position: relative;
+  padding: 0.65rem 0 0.6rem 2rem; border-bottom: 1px solid var(--rule);
+}
+article::before {
+  content: counter(pick); position: absolute; left: 0; top: 0.85rem;
+  font: 0.75rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; color: var(--faint);
+}
+.title {
+  display: block; color: var(--ink); text-decoration: none;
+  font-size: 1.1rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere;
+}
+/* A visited title fades, which shows Jake which papers he has opened. */
+.title:visited { color: var(--visited); }
+.title:hover, .title:focus { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 0.85rem; margin: 0.3rem 0 0; }
+.source { font-style: italic; }
+.reason { margin: 0.45rem 0 0; }
+/* The reasons are empty; an empty paragraph would only add space. */
+.reason:empty { display: none; }
+/* The first lines of the abstract sit in the summary, the part of a
+   details element that shows while it is closed, so Jake can read the
+   start of every abstract while he scrolls. A tap opens the whole text. */
+.abstract { margin: 0.4rem 0 0; }
+.abstract summary { display: block; cursor: pointer; list-style: none; }
+.abstract summary::-webkit-details-marker { display: none; }
+.abstract summary .text {
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4; overflow: hidden;
+  padding-left: 0.75rem; border-left: 2px solid var(--rule);
+  font-size: 0.92rem; line-height: 1.45; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.abstract[open] summary .text { -webkit-line-clamp: unset; display: block; }
+.abstract summary::after {
+  content: "Show all"; display: block; margin: 0.15rem 0 0 0.75rem;
+  color: var(--accent); font-size: 0.75rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.abstract[open] summary::after { content: "Show less"; }
+/* The closest line and the vote links share one line, wrapping on a
+   narrow phone, so each paper takes fewer lines. */
+.foot {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 0.2rem 1rem; margin: 0.35rem 0 0;
+}
+.foot > p { margin: 0; }
+.closest {
+  display: flex; align-items: flex-start; gap: 0.5rem;
+  color: var(--muted); font-size: 0.8rem;
+}
+/* The bar restates the angle: empty at 90 degrees, the angle between
+   papers that share no word, and full at 30 degrees or less. */
+.meter {
+  flex: none; margin-top: 0.45em; width: 2.5rem; height: 0.3rem; border-radius: 1px;
+  background: var(--track); overflow: hidden;
+}
+.meter span { display: block; height: 100%; background: var(--fill); }
+.vote { display: flex; gap: 0.5rem; font-size: 0.8rem; }
+/* Vote links look quiet, 28 pixels tall, and take a tap over 44 pixels. */
+.vote a {
+  display: inline-flex; align-items: center; min-height: 1.75rem; position: relative;
+  padding: 0 0.7rem; border-radius: 1rem; background: var(--chip);
+  color: var(--muted); text-decoration: none;
+}
+.vote a::after { content: ""; position: absolute; inset: -8px -3px; }
+.vote a:hover, .vote a:focus { color: var(--accent); }
+
+/* The month pages: a calendar, the months and years, and the titles. */
+.cal { border-collapse: collapse; width: 100%; max-width: 34rem; table-layout: fixed; margin: 0.4rem 0 0; }
+.cal th { font-size: 0.75rem; font-weight: 600; color: var(--muted); padding: 0.3rem 0; }
+.cal td, .cal tbody th { padding: 0; border: 1px solid var(--rule); text-align: center; }
+.cal a, .cal .none {
+  display: flex; flex-direction: column; justify-content: center; min-height: 48px;
+  color: var(--ink); text-decoration: none; font-size: 1rem; line-height: 1.15;
+  font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cal .none { color: var(--faint); font-weight: 400; }
+.cal a:hover { background: var(--chip); text-decoration: underline; }
+.cal .k { font-size: 0.7rem; font-weight: 400; color: var(--muted); }
+.cal tbody th a { font-size: 0.75rem; color: var(--accent); background: var(--chip); }
+.yr {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 34rem;
+  margin: 0.6rem 0 0; padding: 0; list-style: none;
+}
+.yr a, .yr span {
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  border-radius: 0.4rem; font-size: 0.85rem; color: var(--ink);
+  text-decoration: none; background: var(--chip);
+}
+.yr span { color: var(--faint); background: none; }
+.yr a[aria-current] { background: var(--on); color: var(--onink); }
+.tl { list-style: none; counter-reset: t; padding: 0; margin: 0; }
+.tl li {
+  counter-increment: t; position: relative;
+  padding: 0.55rem 0 0.5rem 2rem; border-bottom: 1px solid var(--rule);
+}
+.tl li::before {
+  content: counter(t); position: absolute; left: 0; top: 0.8rem;
+  font: 0.75rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--faint);
+}
+.tl .title { font-size: 1rem; }
+.tl .meta { margin: 0.1rem 0 0; font-size: 0.8rem; }
+.months h2 { position: sticky; top: 0; z-index: 1; }
+.months h2 a { color: inherit; text-decoration: none; }
+.months h2 a:hover { text-decoration: underline; }
+
+/* The list of weeks. */
+.weeks { list-style: none; padding: 0; margin: 0; }
+.weeks li { display: flex; align-items: center; gap: 0.4rem; border-bottom: 1px solid var(--rule); }
+.weeks a {
+  display: flex; align-items: center; min-height: 44px;
+  color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.weeks a:hover, .weeks a:focus { text-decoration: underline; }
+.weeks .count { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.wk > div:first-child h2 { margin-top: 0; }
+.wk h2 { font-size: 1.05rem; border-bottom-width: 1px; }
+
+.legend { color: var(--muted); font-size: 0.85rem; margin: 2rem 0 0; max-width: 40rem; }
+footer { color: var(--muted); font-size: 0.8rem; margin-top: 1rem; }
+footer a, .crumbs a { display: inline-block; padding: 0.7rem 0.9rem 0.7rem 0; color: var(--accent); }
+
+/* On a desktop a single 40rem column left most of the screen empty, so each
+   paper becomes two columns: the paper on the left and its abstract on the
+   right. The list stays one column of papers in rank order. The abstract
+   column is capped at about 75 characters a line, and the page width is
+   the sum of the columns so no strip is left over at the right. Below
+   62rem the abstract would fall under about 60 characters a line. */
+@media (min-width: 62rem) {
+  html { scroll-padding-top: 4.5rem; }
+  main { max-width: 68.5rem; padding-left: 24px; padding-right: 24px; }
+  footer { max-width: 40rem; }
+  .strip { margin: 0; }
+  .strip a, .strip span.off { min-height: 60px; }
+  .strip .n { display: block; font-size: 0.75rem; color: var(--muted); }
+  .strip .dow { font-size: 0.8rem; }
+  /* The second row takes any height the abstract adds, so the closest
+     line and the votes stay right under the reason. */
+  article {
+    display: grid; grid-template-columns: 27rem minmax(0, 34rem);
+    grid-template-rows: auto 1fr; column-gap: 2.5rem;
+  }
+  .lead { grid-column: 1; grid-row: 1; }
+  .foot { grid-column: 1; grid-row: 2; align-self: start; }
+  .abstract { grid-column: 2; grid-row: 1 / 3; margin: 0; }
+  .tl { columns: 2; column-gap: 2.5rem; }
+  .tl li { break-inside: avoid; }
+  .months-top { display: grid; grid-template-columns: 34rem 1fr; column-gap: 2.5rem; align-items: start; }
+  .wk { columns: 2; column-gap: 2.5rem; }
+  .wk div { break-inside: avoid; }
+}
+@media print { nav { display: none; } }
+
+@media screen {
+@supports selector(:has(a)) {
+main:has(section.day:target) section.day:not(:target) { display: none; }
+main:not(:has(section.day:target)) section.day .steps { display: none; }
+main:not(:has(section.day:target)) .strip a[href="#all"] { background: var(--on); }
+main:not(:has(section.day:target)) .strip a[href="#all"] .dow, main:not(:has(section.day:target)) .strip a[href="#all"] .dom, main:not(:has(section.day:target)) .strip a[href="#all"] .word, main:not(:has(section.day:target)) .strip a[href="#all"] .n { color: var(--onink); }
+main:has(#d-2026-12-28:target) .strip a[href="#d-2026-12-28"] { background: var(--on); }
+main:has(#d-2026-12-28:target) .strip a[href="#d-2026-12-28"] .dow, main:has(#d-2026-12-28:target) .strip a[href="#d-2026-12-28"] .dom, main:has(#d-2026-12-28:target) .strip a[href="#d-2026-12-28"] .word, main:has(#d-2026-12-28:target) .strip a[href="#d-2026-12-28"] .n { color: var(--onink); }
+} }
+</style>
+</head>
+<body class="weekpage">
+<main>
+<nav class="crumbs" aria-label="Site"><a href="../">New papers</a><a href="./">All weeks</a></nav>
+<div class="head"><a href="2026-12-21.html" aria-label="Earlier: 21 to 27 December 2026" title="21 to 27 December 2026">&lsaquo;</a><h1>28 December 2026 to 3 January 2027</h1><span class="gap"></span></div>
+<nav class="strip" aria-label="Days" data-default="#all"><ul><li><a href="#d-2026-12-28" aria-label="Mon 28 Dec, 14 papers"><span class="dow">Mon</span><span class="dom">28</span><span class="n">14 papers</span></a></li><li><span class="off"><span class="dow">Tue</span><span class="dom">29</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Wed</span><span class="dom">30</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Thu</span><span class="dom">31</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Fri</span><span class="dom">1</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Sat</span><span class="dom">2</span><span class="n">none</span></span></li><li><span class="off"><span class="dow">Sun</span><span class="dom">3</span><span class="n">none</span></span></li><li><a href="#all" aria-label="Whole week: every day on one page"><span class="dow">Whole</span><span class="word">week</span></a></li><li><a href="../months/2026-12.html" aria-label="Month Dec: calendar and earlier papers"><span class="dow">Month</span><span class="word">Dec</span></a></li></ul></nav>
+<div id="all">
+<section class="day" id="d-2026-12-28">
+<h2>Monday 28 December<span class="count">14 papers</span></h2>
+<article data-paper-id="10.1111/ajps.70104">
+<div class="lead">
+<a class="title" href="https://doi.org/10.1111/ajps.70104">The causal effects of political incivility in social media discussions</a>
+<p class="meta">Maxwell B. Allamong, Christopher A. Bail, D. Sunshine Hillygus, Alexander Volfovsky &middot; <span class="source">American Journal of Political Science</span> &middot; published 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Political discussions serve many important functions in democracy but increasingly occur on social media where incivility pervades. How does incivility in online political discussions impact conversational dynamics and outcomes? Using a novel research platform, we conducted a preregistered experiment testing the causal effects of incivility in online political discussions. Participants used a mobile application to access a social media feed manipulated to vary in political incivility, with discussions driven by synthetic users powered by GPT‐4. Participants in the uncivil feed report less comfort sharing their views but actually created more posts. They were less likely to comment on political posts, and the content they contributed contained more uncivil features, such as profanity and insults. Furthermore, exposure to the uncivil condition led to more negative views of the out‐party, while in‐party ratings remained unchanged. These findings highlight how uncivil political discussions on social media simultaneously discourage open expression while fueling hostility.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:50%"></span></span><span>Closest to: Intimidation and Resistance: A Case-Study of Race, Crossburnings and Political Behavior in North Carolina (60 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+10.1111%2Fajps.70104">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+10.1111%2Fajps.70104">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/hs54d_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/hs54d_v1">Asian Americans face the highest risk of serious violence from strangers of other races</a>
+<p class="meta">Sola Kim &middot; <span class="source">socarxiv</span> &middot; posted 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Do Asian Americans face a higher risk of serious violence from strangers of other races than White and Black Americans? Public concern after 2020 rested on sources that never compared groups per person. Preregistered analyses compared groups per capita and against random meeting in national homicide, police and survey records, 2015–2024. Asian Americans faced the highest per-capita risk of serious violence, as a small group mostly meets other-race strangers. Although police records showed fewer victimizations overall than random meeting predicts, harm concentrated in public places and, in police records, robbery and businesses. In exploratory police-record analyses, risk fell with age in other groups but much less among Asian Americans. After the pandemic began, violence including simple assault rose more for Asian than White Americans and often went unreported. Police rarely recorded bias. Fewer victimizations than expected still meant the highest risk, much of which safer shared public places could reach.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:44%"></span></span><span>Closest to: Sequential Sensitivity Analysis for Multiple Assumptions: A Framework for Understanding Racial Disparity in Police Use of Force (63 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Fhs54d_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Fhs54d_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/9jcwm_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/9jcwm_v1">A Critical Narrative Review of Overdose and Controlled Substance Monitoring in the United States</a>
+<p class="meta">Adrien Steunou &middot; <span class="source">socarxiv</span> &middot; posted 27 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">When fewer overdoses reach emergency services, public health officials must distinguish successful prevention from declining willingness to seek help. The evidence reviewed here leaves unresolved how surveillance itself changes the probability that an overdose enters the record. This critical narrative review examines sixteen U.S. sources on overdose reporting, drug supply monitoring, and prescription oversight. It compares evidence for earlier detection, changes in care, and reduction in mortality. Chicago’s identification of medetomidine used in illegal substances depicts how preliminary alerts can accelerate investigation. Massachusetts outreach programs illustrate a competing risk. Some programs checked survivors for outstanding warrants, potentially discouraging future emergency calls. The evidence supports rapid detection more directly than it establishes an independent mortality benefit from surveillance. Evaluations should measure emergency help-seeking alongside deaths and treatment access so that a decline in reporting cannot masquerade as prevention in communities where medical contact carries risks.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:44%"></span></span><span>Closest to: Drug Safety and Deadlines: Causal Inference About A Regulatory Regime Change at the FDA (64 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2F9jcwm_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2F9jcwm_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/chys6_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/chys6_v1">The Fund Investigation, The Terror-Free Türkiye Process, and operations against municipalities: How political arguments resonate in society</a>
+<p class="meta">İbrahim Dalmış &middot; <span class="source">socarxiv</span> &middot; posted 27 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">This study examines how far the arguments built by the government and opposition camps in Türkiye on three current issues resonate with voters. The issues are the fund and corruption investigations, the “Terror-Free Türkiye” process, and the judicial operations against opposition municipalities. Responsibility for economic hardship is included as an additional dimension. The data come from telephone interviews (CATI) with 1,047 people aged 18 and over, conducted across Türkiye between 24 November and 21 December 2026. The resonance of political arguments is shaped largely by political identity, but not in the same way in the two camps. Voters apply the principle of responsibility according to who governs: government voters protect those who govern the country, while opposition voters protect mayors. The nationalist objection to the “Terror-Free Türkiye” process has been joined to the opposition’s set of arguments, whereas the idea of dialogue has passed to government voters. Opposition voters hold a more uni ied set of arguments; a considerable share of government voters ind both sides right. Among opposition voters, a suspicion directed at the elites of both sides is developing, which points to a broader political cynicism.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:42%"></span></span><span>Closest to: Intimidation and Resistance: A Case-Study of Race, Crossburnings and Political Behavior in North Carolina (65 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Fchys6_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Fchys6_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="10.1111/ajps.70099">
+<div class="lead">
+<a class="title" href="https://doi.org/10.1111/ajps.70099">Does Affective Intelligence Theory generalize? Evidence from the Russia–Ukraine War</a>
+<p class="meta">Raushan Zhandayeva &middot; <span class="source">American Journal of Political Science</span> &middot; published 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">During international crises, domestic populations encounter competing strategic narratives that shape public understanding. Affective Intelligence Theory (AIT) suggests that anxiety disrupts habitual political thinking, prompting individuals to seek more information, engage with a broader range of sources, and exhibit greater openness to counter‐attitudinal perspectives. While well‐supported in Western democratic contexts, its generalizability remains underexplored. This study tests AIT during an international crisis in Kazakhstan, where residents confront competing narratives about Russia&#x27;s full‐scale invasion of Ukraine. I field a preregistered online experiment ( n = 649) with a validated anxiety induction and measure information behavior. The results show no significant effects of anxiety on these behaviors, challenging AIT&#x27;s assumptions. Despite successful anxiety induction, respondents did not seek more information, engage with diverse media, or reconsider prior attitudes. These findings suggest that the predictions of AIT are conditional, highlighting the need to revisit how emotional mechanisms shape information behavior across diverse information environments.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:40%"></span></span><span>Closest to: Research Note: A more powerful test statistic for reasoning about interference between units (66 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+10.1111%2Fajps.70099">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+10.1111%2Fajps.70099">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/hvpxg_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/hvpxg_v1">Positional Bias in Crowd-Based Knowledge Across Reddit Communities</a>
+<p class="meta">Ashray Gowda Mahadeva &middot; <span class="source">socarxiv</span> &middot; posted 23 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">On Reddit, the answers to questions posted on the platform that appear first are usually the ones users vote for most. This allows the crowd to pick the “best” answers, but that&#x27;s only true when individuals vote independently. However, ranking may be influenced by timing rather than quality, since early comments have more time and visibility to accumulate votes. We tested this phenomenon with 4 Reddit communities with answers to different kinds of questions, consisting of r/explainlikeimfive (general explanation), r/AskALawyer (law), r/personalfinance (finance), and r/AskDocs (medicine). We also retrieved 2,000 posts from the Arctic Shift Reddit archive and analyzed only the 922 posts with at least three comments. Our results indicated that comments posted earlier tended to rank higher, as a comment posted last rather than first finished roughly 18 percentage points lower in its thread&#x27;s ranking, even after considering thread and commenter characteristics. The significance of the advantage was considerably different between the communities, with the first comment ending at the top of roughly half of the threads in r/explainlikeimfive and r/personalfinance, approximately 8 and 5 times what pure chance would result in. Contrarily, in r/AskALawyer, it won no more often than chance.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:40%"></span></span><span>Closest to: Your interests: I am interested in computation for permutation and ... (66 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Fhvpxg_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Fhvpxg_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/58ab6_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/58ab6_v1">Funding follows disasters, not risk: a county-level geography of federal hazard mitigation spending in the United States, 2005–2024</a>
+<p class="meta">Ahmad Mojtoba Riyadh &middot; <span class="source">socarxiv</span> &middot; posted 27 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Federal hazard mitigation grants are among the best-evidenced public investments in the United States, yet little is known about whether they reach the places where expected losses are greatest. This article links 27,931 funded grant records from the Federal Emergency Management Agency (FEMA), worth $21.5 billion over fiscal years 2005 to 2024, to county-level expected annual loss from the National Risk Index and to the CDC/ATSDR Social Vulnerability Index, for 3,135 counties. Three findings emerge. First, the scale is small: twenty years of county-level mitigation funding equals 11 cents for each dollar of loss the nation should expect in a single year. Second, funding tracks declared disasters more closely than it tracks risk. Counties with ten or more major disaster declarations received 4.4 times as much funding per dollar of expected loss as counties with three or fewer, and hurricane-dominated counties received about six times as much as earthquake-dominated counties. Social vulnerability, by contrast, showed no consistent association with funding and was never associated with less. Third, the gaps are spatially clustered. Ninety-three counties combine high risk, high social vulnerability and very low funding; they hold 4.8 million people and received one cent per dollar of annual expected loss. The findings hold in constant dollars and under alternative allocation rules and thresholds. The results suggest that the design of the funding system, not bias against vulnerable places, explains who is left out.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:39%"></span></span><span>Closest to: The Causal Inference for Social Impact (CISIL) Data Challenge (66 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2F58ab6_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2F58ab6_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/4m5ks_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/4m5ks_v1">Paying for performance? A quantitative investigation into teachers’ salaries and student academic performance across OECD education systems.</a>
+<p class="meta">Sanjana Balakrishnan &middot; <span class="source">socarxiv</span> &middot; posted 27 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Education systems are at the heart of the social and economic development of our societies. Educational outcomes, particularly students’ academic performance, not only shape individual life-course outcomes and well-being at the micro-level but are also used as a metric of a country’s future labour market success at the macro-level (Hall and Soskice, 1973; Busemeyer and Nikolai, 2010). As such, investigating the determinants of student academic performance is a salient endeavour for academics and policymakers alike. One line of enquiry that has been particularly contentious on this front is whether teacher salaries may be operationalised to improve student academic performance. This paper aims to bring clarity to this debate, towards identifying a policy-relevant mechanism by which student academic performance may be improved across countries. To this end, this paper investigates the potential relationship between student academic performance and teacher salaries across OECD countries and whether it is moderated by the extent to which a country’s education system is standardised. I analyse PISA mathematics scores for 113,805 students across 24 countries in 2015. The analysis is rooted in the comparative method and executed through multi-level regression models. The results find a significant positive relationship between student academic performance and the joint influence of education system standardisation and the salary levels of entry-level teachers. No significant relationship is found between the salary levels of experienced teachers and student academic performance, even when the potential interacting influence of education system standardisation is considered. These findings suggest the importance of teacher recruitment for student academic performance and indicate that countries should consider entry-level teacher salary levels jointly with their education system standardisation levels towards improving their student academic performance. Country-level variance in predicted scores is also identified. Overall, these findings emphasise the importance of context in identifying and understanding relationships in education systems; macro-contextual factors can and do matter for how policies may influence student academic performance.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:37%"></span></span><span>Closest to: Using R to Keep it Simple: Exploring Structure in Multilevel Dataset (68 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2F4m5ks_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2F4m5ks_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/7wnsz_v3">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/7wnsz_v3">Enforcing Colonial Rule: Blood Tax and Head Tax in French West Africa</a>
+<p class="meta">Denis Cogneau, Zhexun Mo &middot; <span class="source">socarxiv</span> &middot; posted 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">We study the enforcement of two pillars of colonial rule in French West Africa, military conscription and head tax collection, using district data for 1919–1949. Recruitment targets were met despite individual avoidance and poor health. Head tax collections reached about 80 percent of theoretical liability, despite collective protests against tax-rate spikes. Authorities adjusted rates to perceived district affluence and moderated them during downturns. Despite a thin administration, the state was coercive enough to meet its demands. Yet these demands followed simple rules and were set well within reach, so it could ignore protests and local shocks. (Stone Center on Socio-Economic Inequality Working Paper)</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:37%"></span></span><span>Closest to: Public Service Provision and the Virtuous Circle: Evidence from Malawi (68 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2F7wnsz_v3">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2F7wnsz_v3">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/6tmh7_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/6tmh7_v1">Lagunar Activism in Coastal Wetlands as Caring for the City and for the Environment: Venice and its Lagoon</a>
+<p class="meta">Anna Rosińska &middot; <span class="source">socarxiv</span> &middot; posted 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Following the care ecosystem framework, which entails a joint analysis of care for and of the human and non-human (Rosińska, Barausse 2026), this essay examines “lagunar activism” as a form of urban activism that simultaneously cares for the city of Venice and its surrounding lagoon ecosystem. The study contributes to the “caring for the city” framework of this volume by incorporating the lagoon’s ecological infrastructure and arguing that urban well-being is inseparable from lagoon health, as reflected in holistic approaches present in multiple Venetian mobilisations. I argue that past and present initiatives, such as the Vogalonga rowing regatta and the “No Grandi Navi” campaign, alongside more recent local and networking endeavours, address different challenges (urban, social, and environmental) simultaneously and help build alliances among human and non-human stakeholders. The chapter situates these movements within Venice’s broader socio‑ecological challenges: over‑tourism, depopulation, climate-change-worsened flooding, and pollution, highlighting how activists enact “care” through framing, coalition‑building, and engagement with governance structures. The chapter demonstrates how lagunar activism operationalises an integrated care ethic that bridges human welfare, heritage preservation, and ecosystem stewardship.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:35%"></span></span><span>Closest to: Does moving disrupt campaign activity? (69 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2F6tmh7_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2F6tmh7_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/h5ys8_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/h5ys8_v1">Os trabalhadores da ciência: a crise da ação coletiva dos docentes da UFPA</a>
+<p class="meta">Silvio Kanner Pereira Farias &middot; <span class="source">socarxiv</span> &middot; posted 27 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Este estudo se inscreve nas temáticas da ação coletiva e da organização sindical dos trabalhadores. Trata-se de uma pesquisa sobre o sindicalismo docente dos professores da UFPA. Aporta contribuições da sociologia das organizações e dos movimentos sociais às teorias da sociologia do trabalho que se referem à crise do sindicalismo. Discute a condição crítica do sindicalismo docente no quadro da degradação da educação superior e das condições de trabalho específicas desta categoria. Por meio de entrevistas e pesquisa documental, verificou-se a ocorrência de três crise simultâneas no sindicalismo docente da UFPA: participação, filiação e repertório, estas três crises combinadas configurando um quadro de crise da ação coletiva. As respostas teóricas da sociologia do trabalho para a condição crítica do sindicalismo no Brasil, apesar de relevantes em termos macro, não possibilitam uma explicação do fenômeno identificado no caso em estudo, por não problematizar o aspecto organizacional e a forma especifica de trabalho e seu controle. Conclui que se constituiu nos últimos anos um modo especifico de controle do trabalho intelectual no âmbito das universidades que se denomina produtivismo acadêmico. Como outros, esse modo de controle também afeta a capacidade de ação coletiva, por meio da compressão do tempo e da subjetivação das injunções da produção cientifica. Seu locus de reprodução é a pós-graduação. Verifica-se um elevado crescimento da pós-graduação na UFPA nas últimas duas décadas. O produtivismo acadêmico introduz uma forma suigeneris de alienação do trabalho docente. Sugere que a natureza da crise de ação coletiva, não obstante os aspectos contextuais marcados pela degradação das condições de trabalho e por mecanismos externos de regulação, pode ser encontrada na pragmática sindical, marcada pelo acento institucionalista e pela ausência de espaços de interação direta como forma de ação organizacional, entendida como a construção e reconstrução sistemática das condições para a mobilização a partir da estruturação de uma rede de significados compartilhados.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:42%"></span></span><span>Closest to: A paper you voted down: Os três corpos de uma eleição: Eleitorado, candidaturas e eleitos no Brasil (1998–2026) (65 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Fh5ys8_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Fh5ys8_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/rmvfc_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/rmvfc_v1">Stopping Childbearing in the Dominican Republic: Fertility Change, 1980–2022</a>
+<p class="meta">Nicole Estefany Aponte Cueto, Adriana Miranda-Ribeiro, Wanda Cabella &middot; <span class="source">socarxiv</span> &middot; posted 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">The Dominican Republic experienced a substantial decline in fertility during the second half of the twentieth century, historically associated with the expansion of contraceptive use and the importance of female sterilization. Despite the central role of fertility stopping in this transition, relatively little is known about how it has evolved over time. This study examines changes in fertility stopping in the Dominican Republic between 1980 and 2022. We combine census microdata from IPUMS International, birth histories from IPUMS DHS, and nationally available census and survey microdata. Reconstructed and directly reported birth histories are integrated into a retrospective person-year dataset, allowing age at last birth, parity progression ratios, and completed parity to be examined from complementary period and cohort perspectives. Parametric cure models are used to estimate the probability of having no further births. Results show a substantial decline in age at last birth and progression to higher parities, alongside an increasing concentration of reproductive trajectories at two and three children. Stopping probabilities increased with age at the preceding birth and across successive periods, particularly at lower parities. By recovering more than four decades of reproductive experience, this study demonstrates how the integration of individual-level census and survey data can extend the study of fertility stopping in contexts where continuous historical information on reproductive trajectories is limited.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:41%"></span></span><span>Closest to: A paper you voted down: Os três corpos de uma eleição: Eleitorado, candidaturas e eleitos no Brasil (1998–2026) (65 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Frmvfc_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Frmvfc_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/h9ytg_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/h9ytg_v1">Ecosystems of Care framework: Caring in, for, and of the Venice Lagoon</a>
+<p class="meta">Anna Rosińska, Alberto Barausse &middot; <span class="source">socarxiv</span> &middot; posted 28 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Emerging and established theories increasingly call for joint analysis of social and environmental factors, with implications for the theory and practice of both care and conservation. A care perspective helps redefine more-than-human relationships in society and in conservation. We propose the ecosystems of care framework, which brings together four directions of care: human care for humans (the care that sustains daily life, including urban activism), human care for the nonhuman world (conservation and restoration), nonhuman care for humans (ecosystem services), and nonhuman care for nonhumans (ecosystem functioning). Care is the foundational infrastructure of daily human life, and ecosystem services are the benefits humans derive from ecosystems. We argue that ecosystem services form the basic layer of the care infrastructure, supporting both human and nonhuman life. We illustrate the framework with a human settlement in a coastal wetland: Venice and its Lagoon, Italy. Research by A. Rosińska in 2018–2025 covers human care for other humans and lagunar activism, which tackles social and environmental care jointly. The LIFE VIMINE project (2013–2017) and its continuation to the present, coordinated by A. Barausse, addresses environmental care through local fishers’ involvement in salt marsh restoration, and analyzes lagoon ecosystem services from local (coastal protection) to global (carbon sequestration) scales. Bringing these research agendas together, we propose a transdisciplinary research program to study care for and by humans and nonhumans: human care with an environmental angle, environmental care with human care in mind, and ecosystem services in their mutual dependencies with human and environmental care.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:35%"></span></span><span>Closest to: A paper you voted down: Recycling fabricated narratives about an early-career researcher is not a valid defence: a reply to Caruso et al. (69 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Fh9ytg_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Fh9ytg_v1">fewer like this</a></p>
+</div>
+</article>
+<article data-paper-id="osf.io/wprsg_v1">
+<div class="lead">
+<a class="title" href="https://doi.org/10.31235/osf.io/wprsg_v1">A Theoretical Model of Nursing Moral Distress in Productivity-Driven Healthcare Systems</a>
+<p class="meta">Norman Jigs Quinones (Student) &middot; <span class="source">socarxiv</span> &middot; posted 27 December 2026</p>
+<p class="reason"></p>
+</div>
+<details class="abstract"><summary><span class="text">Nursing withdrawal from bedside practice is a multifactorial phenomenon with implications for workforce capacity, the care economy, healthcare delivery and system stability. Although outcomes such as moral distress, burnout, and attrition manifest at the individual level, they do not occur in isolation. This paper proposes a theoretical model that conceptualizes nursing moral distress within a dynamic, multilevel, and recursive healthcare system. The model draws on Te Brake and Nauta’s Moral Dissonance Model, Erez and Gati’s dynamic multilevel model of culture, Sewell’s theory of structure, and critical analyses of nursing within productivity-driven healthcare systems. It theorizes that moral dissonance may arise when productivity-oriented governing logics conflict with the ontological and normative commitments of nursing. This paper proposes constrained ethico-moral agency as the mechanism through which unresolved moral dissonance may progress to moral distress, which may subsequently contribute to burnout and eventual withdrawal from bedside practice. Because individual outcomes may feed back into systemic conditions, bedside attrition is conceptualized not only as a consequence of structural conditions but also as a potential contributor to their reproduction or transformation. This model shifts attention from managing individual distress toward examining and transforming the conditions that produce it.</span></summary></details>
+<div class="foot">
+<p class="closest"><span class="meter" aria-hidden="true"><span style="width:35%"></span></span><span>Closest to: A paper you voted down: Recycling fabricated narratives about an early-career researcher is not a valid defence: a reply to Caruso et al. (69 degrees)</span></p>
+<p class="vote"><a href="https://github.com/jwbowers/papers-page/issues/new?title=up+osf.io%2Fwprsg_v1">more like this</a> <a href="https://github.com/jwbowers/papers-page/issues/new?title=down+osf.io%2Fwprsg_v1">fewer like this</a></p>
+</div>
+</article>
+<nav class="steps" aria-label="Days"><a class="prev" href="2026-12-21.html#d-2026-12-27">&lsaquo;&nbsp;Sun 27 Dec</a></nav>
+</section>
+</div>
+<nav class="steps" aria-label="Weeks"><a class="prev" href="2026-12-21.html">&lsaquo;&nbsp;21 to 27 Dec</a></nav>
+<footer><a href="../how-it-works.html">How this page works</a> <a href="../weeks/">Earlier weeks</a> <a href="../months/">All months</a></footer>
+</main>
+<script>
+(function () {
+  var links = document.querySelectorAll('.strip a[href^="#"]');
+  var start = document.querySelector('.strip').dataset.default;
+  function mark() {
+    var h = location.hash, hit = false;
+    links.forEach(function (a) { if (a.getAttribute('href') === h) { hit = true; } });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === (hit ? h : start)) { a.setAttribute('aria-current', 'true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  addEventListener('hashchange', mark); mark();
+})();
+</script>
+</body>
+</html>
